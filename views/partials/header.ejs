@@ -22,7 +22,10 @@
         <svg class="bi pe-none me-2" width="40" height="32">
           <use xlink:href="#bootstrap"></use>
         </svg>
-        <span class="fs-4">Current Page</span>
+        <span class="fs-4">
+          <% if (currentPath === '/about') { %> About Me <% } else if
+          (currentPath === '/blogs') { %> Blogs <% } else { %> Home Page <% } %>
+        </span>
       </a>
       <hr />
       <ul class="nav nav-pills flex-column mb-auto">
@@ -63,21 +66,5 @@
       </ul>
       <hr />
     </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const currentPage = document.getElementById("current-page");
-        const currentPath = "<%= currentPath %>";
-
-        let pageName = "Home Page";
-
-        if (currentPath === "/about") {
-          pageName = "About Me";
-        } else if (currentPath === "/blogs") {
-          pageName = "Blogs";
-        }
-
-        currentPage.querySelector("span").textContent = pageName;
-      });
-    </script>
   </body>
 </html>
