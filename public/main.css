@@ -1,3 +1,6 @@
+html {
+  scrollbar-gutter: stable;
+}
 html,
 body {
   height: 100%;
@@ -10,6 +13,7 @@ body {
   display: flex;
   flex-direction: column;
 }
+
 .row {
   flex: 1;
   display: flex;
@@ -19,33 +23,89 @@ body {
   top: 0;
   left: 0;
   height: 100vh;
-  width: 25%;
+  width: 300px;
   overflow-y: auto;
   z-index: 1000;
+  box-sizing: border-boxp;
 }
 footer {
   text-align: center;
   padding: 1rem 0;
   background-color: #f8f9fa;
-  width: 100%S;
+  width: 100%;
+  margin-top: auto;
 }
 .post {
-  background-color: aqua;
-  margin: 10px 0;
-  border-radius: 8px;
-  width: calc(25% - 20px); /* Adjust the width as needed */
-  height: 250px; /* Set a fixed height to make them square */
-  padding: 10px;
+  width: calc(50% - 20px);
+  min-width: 250px;
+  flex: 0 1 auto;
+  padding: 15px;
+  margin-bottom: 20px;
+  height: auto;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  text-align: left;
   box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
 }
+
 .post-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 20px;
+  justify-content: center;
 }
 .nav-link:not(.active) {
   color: white;
 }
 .sidebar .nav-link.active {
-  color: blue;
+  color: #ffffff;
+  font-weight: bold;
+}
+.hero-wrapper,
+.page-wrapper {
+  margin-left: 300px;
+  background: linear-gradient(to right, #36bfd1, #ffffff);
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.hero-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.page-wrapper {
+  display: block;
+  height: auto;
+}
+.hero {
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p.lead {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.hero .btn-primary {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.hero .btn-primary:hover {
+  background-color: #007bff;
+  transform: scale(1.05);
 }
